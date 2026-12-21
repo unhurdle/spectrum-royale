@@ -218,7 +218,7 @@ package com.unhurdle.spectrum
 		private function setButtonText():void{
 			if(selectedIndex){
 				if(selectedIndex < 0 || dataProvider[selectedIndex].isDivider){
-					_button.text = "";
+					showPlaceholder();
 				}else{
 					_button.text = dataProvider[selectedIndex].text;
 					if(dataProvider[selectedIndex].imageIcon){
@@ -228,7 +228,7 @@ package com.unhurdle.spectrum
 					}
 				}
 			}else if(!selectedItem ||selectedItem.isDivider){
-				_button.text = "";
+				showPlaceholder();
 			}else{
 				_button.text = selectedItem.text;
 				var i:int = dataProvider.indexOf(selectedItem)
@@ -238,6 +238,11 @@ package com.unhurdle.spectrum
 					setButtonAsset(i,true);
 				}
 			}
+		}
+
+		private function showPlaceholder():void{
+			_button.text = "";
+			_button.placeholderText = _placeholder;
 		}
 
 		public function get selectedItem():Object
