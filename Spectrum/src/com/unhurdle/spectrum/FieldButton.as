@@ -39,7 +39,8 @@ package com.unhurdle.spectrum
     public function set placeholderText(value:String):void
     {
       if(value){
-        text = value;
+        // not the text setter: it clears the placeholder, which blanks the label when the same placeholder is set again
+        super.text = value;
         textNode.element.classList.add("is-placeholder");
       } else {
         textNode.element.classList.remove("is-placeholder");
