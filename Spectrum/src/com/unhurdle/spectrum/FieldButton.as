@@ -32,23 +32,21 @@ package com.unhurdle.spectrum
     {
     	return _placeholderText || "";
     }
+    // Setting real text ends the placeholder, so _placeholderText is only set while the label shows it.
     override public function set text(value:String):void{
       super.text = value;
-      placeholderText = "";
+      textNode.element.classList.remove("is-placeholder");
+      _placeholderText = "";
     }
     public function set placeholderText(value:String):void
     {
       if(value){
-        // not the text setter: it clears the placeholder, which blanks the label when the same placeholder is set again
         super.text = value;
         textNode.element.classList.add("is-placeholder");
-      } else {
-        textNode.element.classList.remove("is-placeholder");
-        if(_placeholderText && _placeholderText == text){
-          text = "";
-        }
+        _placeholderText = value;
+      } else if(_placeholderText){
+        text = "";
       }
-    	_placeholderText = value;
     }
     public override function get invalid():Boolean{
       return super.invalid;
